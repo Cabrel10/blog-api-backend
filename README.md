@@ -2,6 +2,13 @@
 
 API RESTful pour la gestion d'articles de blog avec FastAPI et SQLite.
 
+## Liens
+
+- **Repository GitHub**: https://github.com/Cabrel10/blog-api-backend
+- **API Deployee**: https://blog-api-backend-ylqq.onrender.com
+- **Documentation Swagger**: https://blog-api-backend-ylqq.onrender.com/docs
+- **Documentation ReDoc**: https://blog-api-backend-ylqq.onrender.com/redoc
+
 ## Fonctionnalites
 
 - CRUD complet pour les articles
@@ -50,14 +57,14 @@ uvicorn app.main:app --reload
 
 | Methode | Endpoint | Description |
 |---------|----------|-------------|
-| POST | `/api/articles` | Creer un article |
-| GET | `/api/articles` | Lister tous les articles (avec filtres) |
+| POST | `/api/articles/` | Creer un article |
+| GET | `/api/articles/` | Lister tous les articles (avec filtres) |
 | GET | `/api/articles/search?query=texte` | Rechercher des articles |
 | GET | `/api/articles/{id}` | Obtenir un article par ID |
 | PUT | `/api/articles/{id}` | Modifier un article |
 | DELETE | `/api/articles/{id}` | Supprimer un article |
 
-### Filtres disponibles (GET /api/articles)
+### Filtres disponibles (GET /api/articles/)
 - `?categorie=tech` - Filtrer par categorie
 - `?auteur=nom` - Filtrer par auteur
 - `?date=2026-03-23` - Filtrer par date
@@ -66,7 +73,7 @@ uvicorn app.main:app --reload
 ### Exemple de creation d'article
 
 ```bash
-curl -X POST "http://localhost:8000/api/articles" \
+curl -X POST "http://localhost:8000/api/articles/" \
   -H "Content-Type: application/json" \
   -d '{
     "titre": "Mon premier article",
@@ -118,12 +125,18 @@ blog-api/
 
 ## Deploiement (Render)
 
-1. Poussez le code sur GitHub
-2. Connectez votre depot sur Render.com
-3. Creez un nouveau Web Service
-4. Configurez:
-   - Build Command: `pip install -r requirements.txt`
-   - Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+Le service est deployee automatiquement sur Render via Docker.
+
+**Configuration du service:**
+- **Runtime**: Docker
+- **Plan**: Free
+- **Region**: Oregon
+- **Build**: Automatique depuis GitHub
+
+**Variables d'environnement:**
+- `DATABASE_URL`: sqlite:///./blog.db
+
+Le fichier `Dockerfile` est utilise pour le deploiement.
 
 ## Tests
 
